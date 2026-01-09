@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Topchauffages - Vente de bois de chauffage en ligne</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>🔥 Topchauffages</h1>
+            </div>
+            <div class="nav-right">
+                <div class="cart-icon" id="cart-icon" onclick="window.location.href='panier.html'">
+                    🛒 <span id="cart-badge">0</span>
+                </div>
+                <button class="menu-toggle" id="menu-toggle" aria-label="Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#produits">Produits</a></li>
+                <li><a href="#avantages">Avantages</a></li>
+                <li><a href="#histoire">À propos</a></li>
+                <li><a href="panier.html">Panier <span id="cart-count">0</span></a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="hero">
+        <div class="container hero-content">
+            <h2>Topchauffages - Bois de Chauffage de Qualité</h2>
+            <p>Découvrez nos différentes essences de bois à des prix compétitifs</p>
+            <a href="#produits" class="btn-primary">Voir nos produits</a>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="produits" class="products">
+        <div class="container">
+            <h2 class="section-title">Nos Catégories de Bois</h2>
+            <div class="products-grid" id="products-grid">
+                <!-- Products will be dynamically loaded -->
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Order Form Modal -->
+    <div id="order-modal" class="modal">
+        <div class="modal-content large">
+            <span class="close-order">&times;</span>
+            <h2>Informations de Commande</h2>
+            <form id="order-form">
+                <div class="form-group">
+                    <label for="nom">Nom complet *</label>
+                    <input type="text" id="nom" name="nom" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="telephone">Téléphone *</label>
+                    <input type="tel" id="telephone" name="telephone" required>
+                </div>
+                <div class="form-group">
+                    <label for="adresse">Adresse de livraison *</label>
+                    <textarea id="adresse" name="adresse" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="code-postal">Code postal *</label>
+                    <input type="text" id="code-postal" name="code-postal" required>
+                </div>
+                <div class="form-group">
+                    <label for="ville">Ville *</label>
+                    <input type="text" id="ville" name="ville" required>
+                </div>
+                <div class="form-group">
+                    <label for="date-livraison">Date de livraison souhaitée *</label>
+                    <input type="date" id="date-livraison" name="date-livraison" required>
+                </div>
+                <div class="form-group">
+                    <label for="notes">Notes (optionnel)</label>
+                    <textarea id="notes" name="notes" rows="3"></textarea>
+                </div>
+                <div class="form-summary">
+                    <h3>Résumé de la commande</h3>
+                    <div id="order-summary"></div>
+                    <p class="total-order"><strong>Total: <span id="order-total">0.00</span> €</strong></p>
+                </div>
+                <button type="submit" class="btn-primary">Confirmer la commande</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Message -->
+    <div id="success-message" class="success-message">
+        <p>✅ Commande confirmée ! Vous allez recevoir un email avec les détails de paiement.</p>
+    </div>
+
+    <!-- Advantages Section -->
+    <section id="avantages" class="advantages">
+        <div class="container">
+            <h2 class="section-title">Pourquoi choisir Topchauffages ?</h2>
+            <div class="advantages-grid">
+                <div class="advantage-card">
+                    <div class="advantage-icon">🌲</div>
+                    <h3>Bois de Qualité Premium</h3>
+                    <p>Nous sélectionnons uniquement les meilleures essences de bois, séchées naturellement pendant au moins 18 à 24 mois pour garantir un taux d'humidité optimal et un excellent pouvoir calorifique.</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon">🚚</div>
+                    <h3>Livraison Rapide et Fiable</h3>
+                    <p>Notre équipe de livraison professionnelle vous apporte votre commande directement chez vous, à la date qui vous convient. Service rapide et soigné.</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon">💰</div>
+                    <h3>Prix Compétitifs</h3>
+                    <p>Des tarifs transparents et compétitifs sans frais cachés. Commandez la quantité exacte dont vous avez besoin, de 0.5 m³ à plusieurs stères.</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon">✅</div>
+                    <h3>Commande Simple</h3>
+                    <p>Processus de commande en ligne simple et sécurisé. Choisissez vos produits, passez commande et recevez vos informations de paiement instantanément.</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon">🔥</div>
+                    <h3>Large Choix d'Essences</h3>
+                    <p>Chêne, hêtre, frêne, bouleau, charme ou notre mélange premium. Trouvez l'essence qui correspond parfaitement à vos besoins de chauffage.</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon">🌍</div>
+                    <h3>Service Local</h3>
+                    <p>Une entreprise locale qui comprend vos besoins et vous offre un service personnalisé. Nous sommes là pour vous conseiller et répondre à toutes vos questions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- History and Delivery Process Section -->
+    <section id="histoire" class="history">
+        <div class="container">
+            <h2 class="section-title">Notre Histoire et Processus de Livraison</h2>
+            <div class="history-content">
+                <div class="history-text">
+                    <h3>Notre Histoire</h3>
+                    <p>Topchauffages est née de la passion pour offrir à nos clients le meilleur bois de chauffage disponible. Depuis nos débuts, nous nous engageons à fournir uniquement des essences de qualité supérieure, soigneusement sélectionnées et préparées selon les meilleures pratiques.</p>
+                    <p>Notre expertise dans le domaine du bois de chauffage nous permet de vous proposer une gamme complète d'essences, chacune adaptée à des besoins spécifiques. Que vous recherchiez un bois à combustion longue durée comme le chêne ou le charme, ou un bois facile à allumer comme le bouleau, nous avons la solution idéale pour vous.</p>
+                    <p>Chez Topchauffages, nous croyons que chaque client mérite un service de qualité. C'est pourquoi nous avons développé un processus de commande simple et transparent, avec une livraison fiable directement à votre domicile.</p>
+                </div>
+                <div class="delivery-process">
+                    <h3>Notre Processus de Livraison</h3>
+                    <div class="process-steps">
+                        <div class="process-step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4>Commande en Ligne</h4>
+                                <p>Parcourez notre catalogue, choisissez vos essences et quantités, puis remplissez le formulaire de commande avec vos informations de livraison.</p>
+                            </div>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4>Confirmation et Paiement</h4>
+                                <p>Vous recevez immédiatement une confirmation avec toutes les informations de paiement (RIB, BIC, référence). Effectuez le virement bancaire avec la référence fournie.</p>
+                            </div>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h4>Validation de la Commande</h4>
+                                <p>Une fois le paiement reçu et validé, nous vous contactons pour confirmer la date de livraison et finaliser les détails.</p>
+                            </div>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <h4>Livraison à Domicile</h4>
+                                <p>Notre équipe de livraison professionnelle vous apporte votre commande directement chez vous, à la date convenue. Le bois est déchargé et empilé selon vos préférences.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Contactez-nous</h2>
+            <div class="contact-info">
+                <p>📧 Email: topchauffages@outlook.fr</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Topchauffages</h3>
+                    <p>Votre spécialiste en bois de chauffage de qualité</p>
+                    <p>📧 <a href="mailto:topchauffages@outlook.fr">topchauffages@outlook.fr</a></p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Navigation</h3>
+                    <ul class="footer-menu">
+                        <li><a href="#accueil">Accueil</a></li>
+                        <li><a href="#produits">Produits</a></li>
+                        <li><a href="#avantages">Avantages</a></li>
+                        <li><a href="#histoire">À propos</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Suivez-nous</h3>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon" aria-label="Facebook" title="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-icon" aria-label="Instagram" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-icon" aria-label="Twitter" title="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-icon" aria-label="LinkedIn" title="LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Moyens de paiement</h3>
+                    <div class="payment-icons">
+                        <span class="payment-icon" title="Virement bancaire">
+                            <i class="fas fa-university"></i>
+                        </span>
+                        <span class="payment-icon" title="PayPal">
+                            <i class="fab fa-cc-paypal"></i>
+                        </span>
+                        <span class="payment-icon" title="Visa">
+                            <i class="fab fa-cc-visa"></i>
+                        </span>
+                        <span class="payment-icon" title="Mastercard">
+                            <i class="fab fa-cc-mastercard"></i>
+                        </span>
+                        <span class="payment-icon" title="Carte bancaire">
+                            <i class="fas fa-credit-card"></i>
+                        </span>
+                    </div>
+                    <p class="payment-text">Paiement par virement bancaire</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Topchauffages. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

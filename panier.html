@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Mon Panier - Topchauffages</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>🔥 Topchauffages</h1>
+            </div>
+            <div class="nav-right">
+                <div class="cart-icon" id="cart-icon">
+                    🛒 <span id="cart-badge">0</span>
+                </div>
+                <button class="menu-toggle" id="menu-toggle" aria-label="Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="index.html#accueil">Accueil</a></li>
+                <li><a href="index.html#produits">Produits</a></li>
+                <li><a href="panier.html" class="active">Panier <span id="cart-count">0</span></a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Cart Page -->
+    <section class="cart-page">
+        <div class="container">
+            <h2 class="section-title">Mon Panier</h2>
+            
+            <div id="cart-items-container" class="cart-items-container">
+                <!-- Cart items will be loaded here -->
+            </div>
+            
+            <div class="cart-summary">
+                <div class="summary-card">
+                    <h3>Résumé de la commande</h3>
+                    <div class="summary-details">
+                        <div class="summary-row">
+                            <span>Sous-total:</span>
+                            <span id="cart-subtotal">0.00 €</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Livraison:</span>
+                            <span>À calculer</span>
+                        </div>
+                        <div class="summary-row total-row">
+                            <span>Total:</span>
+                            <span id="cart-total-price">0.00 €</span>
+                        </div>
+                    </div>
+                    <button id="checkout-btn" class="btn-primary btn-checkout">Passer la commande</button>
+                    <a href="index.html#produits" class="btn-secondary">Continuer les achats</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Form Modal -->
+    <div id="order-modal" class="modal">
+        <div class="modal-content large">
+            <span class="close-order">&times;</span>
+            <h2>Informations de Commande</h2>
+            <form id="order-form">
+                <div class="form-group">
+                    <label for="nom">Nom complet *</label>
+                    <input type="text" id="nom" name="nom" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="telephone">Téléphone *</label>
+                    <input type="tel" id="telephone" name="telephone" required>
+                </div>
+                <div class="form-group">
+                    <label for="adresse">Adresse de livraison *</label>
+                    <textarea id="adresse" name="adresse" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="code-postal">Code postal *</label>
+                    <input type="text" id="code-postal" name="code-postal" required>
+                </div>
+                <div class="form-group">
+                    <label for="ville">Ville *</label>
+                    <input type="text" id="ville" name="ville" required>
+                </div>
+                <div class="form-group">
+                    <label for="date-livraison">Date de livraison souhaitée *</label>
+                    <input type="date" id="date-livraison" name="date-livraison" required>
+                </div>
+                <div class="form-group">
+                    <label for="notes">Notes (optionnel)</label>
+                    <textarea id="notes" name="notes" rows="3"></textarea>
+                </div>
+                <div class="form-summary">
+                    <h3>Résumé de la commande</h3>
+                    <div id="order-summary"></div>
+                    <p class="total-order"><strong>Total: <span id="order-total">0.00</span> €</strong></p>
+                </div>
+                <button type="submit" class="btn-primary">Confirmer la commande</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Message -->
+    <div id="success-message" class="success-message">
+        <p>✅ Commande confirmée ! Vous allez recevoir un email avec les détails de paiement.</p>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Topchauffages</h3>
+                    <p>Votre spécialiste en bois de chauffage de qualité</p>
+                    <p>📧 <a href="mailto:topchauffages@outlook.fr">topchauffages@outlook.fr</a></p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Navigation</h3>
+                    <ul class="footer-menu">
+                        <li><a href="index.html#accueil">Accueil</a></li>
+                        <li><a href="index.html#produits">Produits</a></li>
+                        <li><a href="index.html#avantages">Avantages</a></li>
+                        <li><a href="index.html#histoire">À propos</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Suivez-nous</h3>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon" aria-label="Facebook" title="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-icon" aria-label="Instagram" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-icon" aria-label="Twitter" title="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-icon" aria-label="LinkedIn" title="LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Moyens de paiement</h3>
+                    <div class="payment-icons">
+                        <span class="payment-icon" title="Virement bancaire">
+                            <i class="fas fa-university"></i>
+                        </span>
+                        <span class="payment-icon" title="PayPal">
+                            <i class="fab fa-cc-paypal"></i>
+                        </span>
+                        <span class="payment-icon" title="Visa">
+                            <i class="fab fa-cc-visa"></i>
+                        </span>
+                        <span class="payment-icon" title="Mastercard">
+                            <i class="fab fa-cc-mastercard"></i>
+                        </span>
+                        <span class="payment-icon" title="Carte bancaire">
+                            <i class="fas fa-credit-card"></i>
+                        </span>
+                    </div>
+                    <p class="payment-text">Paiement par virement bancaire</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Topchauffages. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="panier.js"></script>
+</body>
+</html>
+

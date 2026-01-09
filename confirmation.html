@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Confirmation de paiement - Topchauffages</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>🔥 Topchauffages</h1>
+            </div>
+            <div class="nav-right">
+                <div class="cart-icon" id="cart-icon" onclick="window.location.href='panier.html'">
+                    🛒 <span id="cart-badge">0</span>
+                </div>
+                <button class="menu-toggle" id="menu-toggle" aria-label="Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="index.html#accueil">Accueil</a></li>
+                <li><a href="index.html#produits">Produits</a></li>
+                <li><a href="panier.html">Panier <span id="cart-count">0</span></a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="cart-page">
+        <div class="container">
+            <h2 class="section-title">Confirmation de paiement</h2>
+
+            <div id="payment-confirmation" class="summary-card">
+                <p>Chargement des informations de paiement...</p>
+            </div>
+
+            <a href="index.html#produits" class="btn-secondary" style="margin-top:20px; display:inline-block;">
+                Retour à la boutique
+            </a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Topchauffages</h3>
+                    <p>Votre spécialiste en bois de chauffage de qualité</p>
+                    <p>📧 <a href="mailto:topchauffages@outlook.fr">topchauffages@outlook.fr</a></p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Navigation</h3>
+                    <ul class="footer-menu">
+                        <li><a href="index.html#accueil">Accueil</a></li>
+                        <li><a href="index.html#produits">Produits</a></li>
+                        <li><a href="index.html#avantages">Avantages</a></li>
+                        <li><a href="index.html#histoire">À propos</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Suivez-nous</h3>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon" aria-label="Facebook" title="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-icon" aria-label="Instagram" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-icon" aria-label="Twitter" title="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-icon" aria-label="LinkedIn" title="LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Moyens de paiement</h3>
+                    <div class="payment-icons">
+                        <span class="payment-icon" title="Virement bancaire">
+                            <i class="fas fa-university"></i>
+                        </span>
+                        <span class="payment-icon" title="PayPal">
+                            <i class="fab fa-cc-paypal"></i>
+                        </span>
+                        <span class="payment-icon" title="Visa">
+                            <i class="fab fa-cc-visa"></i>
+                        </span>
+                        <span class="payment-icon" title="Mastercard">
+                            <i class="fab fa-cc-mastercard"></i>
+                        </span>
+                        <span class="payment-icon" title="Carte bancaire">
+                            <i class="fas fa-credit-card"></i>
+                        </span>
+                    </div>
+                    <p class="payment-text">Paiement par virement bancaire</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Topchauffages. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Récupérer les infos de la dernière commande depuis sessionStorage
+            const lastOrderRaw = sessionStorage.getItem('lastOrder');
+            const container = document.getElementById('payment-confirmation');
+
+            if (!lastOrderRaw) {
+                container.innerHTML = '<p>Aucune information de paiement trouvée. Veuillez passer une commande depuis le panier.</p>';
+                return;
+            }
+
+            const lastOrder = JSON.parse(lastOrderRaw);
+
+            // Détails bancaires (doivent correspondre à ceux du serveur)
+            const BANK_DETAILS = {
+                iban: 'FR7617238000010033969810459',
+                bic: 'SCSYFRP2',
+                titulaire: 'HEITZMANN PRESCILLIA'
+            };
+
+            const itemsHtml = (lastOrder.items || []).map(item => {
+                const total = (item.price * item.quantity).toFixed(2);
+                return `<div class="summary-item">
+                            <span>${item.name} (${item.quantity} ${item.unit})</span>
+                            <span>${total} €</span>
+                        </div>`;
+            }).join('');
+
+            container.innerHTML = `
+                <h3>Merci ${lastOrder.nom || ''} pour votre commande</h3>
+                <p>Votre commande a bien été enregistrée. Pour finaliser, veuillez effectuer un virement avec les informations suivantes :</p>
+
+                <div class="bank-details" style="background:#e8f5e9;padding:20px;border-left:4px solid #5a8f3a;border-radius:5px;margin:20px 0;">
+                    <p><strong>Référence à indiquer dans le virement :</strong><br>
+                    <span style="display:inline-block;padding:8px 12px;border:2px solid #5a8f3a;border-radius:4px;font-weight:bold;">
+                        ${lastOrder.reference}
+                    </span>
+                    <span onclick="copyToClipboard('${lastOrder.reference}', this)" class="copy-icon" style="margin-left:8px;cursor:pointer;font-size:18px;display:inline-block;vertical-align:middle;" title="Copier">📋</span>
+                    </p>
+                    <p><strong>Bénéficiaire :</strong> 
+                        <span id="beneficiaire-text">${BANK_DETAILS.titulaire}</span>
+                        <span onclick="copyToClipboard('${BANK_DETAILS.titulaire}', this)" class="copy-icon" style="margin-left:8px;cursor:pointer;font-size:18px;display:inline-block;vertical-align:middle;" title="Copier">📋</span>
+                    </p>
+                    <p><strong>IBAN :</strong> 
+                        <span id="iban-text">${BANK_DETAILS.iban}</span>
+                        <span onclick="copyToClipboard('${BANK_DETAILS.iban}', this)" class="copy-icon" style="margin-left:8px;cursor:pointer;font-size:18px;display:inline-block;vertical-align:middle;" title="Copier">📋</span>
+                    </p>
+                    <p><strong>BIC :</strong> 
+                        <span id="bic-text">${BANK_DETAILS.bic}</span>
+                        <span onclick="copyToClipboard('${BANK_DETAILS.bic}', this)" class="copy-icon" style="margin-left:8px;cursor:pointer;font-size:18px;display:inline-block;vertical-align:middle;" title="Copier">📋</span>
+                    </p>
+                    <p><strong>Montant :</strong> ${lastOrder.total?.toFixed ? lastOrder.total.toFixed(2) : Number(lastOrder.total).toFixed(2)} €</p>
+                </div>
+
+                <div class="order-details" style="background:white;padding:20px;border-radius:8px;box-shadow:0 2px 5px rgba(0,0,0,0.1);">
+                    <h3>Détails de la commande</h3>
+                    <p><strong>Nom :</strong> ${lastOrder.nom}</p>
+                    <p><strong>Email :</strong> ${lastOrder.email}</p>
+                    <p><strong>Téléphone :</strong> ${lastOrder.telephone}</p>
+                    <p><strong>Adresse de livraison :</strong><br>
+                        ${lastOrder.adresse}<br>
+                        ${lastOrder.codePostal} ${lastOrder.ville}
+                    </p>
+                    <p><strong>Date de livraison souhaitée :</strong> ${lastOrder.dateLivraison}</p>
+                    ${lastOrder.notes ? `<p><strong>Notes :</strong> ${lastOrder.notes}</p>` : ''}
+                    <h4>Articles</h4>
+                    ${itemsHtml || '<p>Aucun article trouvé.</p>'}
+                    <p class="total-order" style="margin-top:15px;"><strong>Total : ${lastOrder.total?.toFixed ? lastOrder.total.toFixed(2) : Number(lastOrder.total).toFixed(2)} €</strong></p>
+                </div>
+
+                <div style="margin-top:30px;background:#fff3cd;padding:25px;border-radius:8px;border-left:4px solid #ffc107;border:2px solid #ffc107;">
+                    <h3 style="color:#856404;margin-top:0;margin-bottom:15px;font-size:1.3rem;">
+                        <i class="fas fa-exclamation-triangle"></i> IMPORTANT - Validation du paiement
+                    </h3>
+                    <p style="margin-bottom:15px;font-size:1.1rem;color:#856404;">
+                        <strong>Après avoir effectué votre virement, vous DEVEZ envoyer une capture d'écran ou un justificatif de paiement à l'adresse suivante :</strong>
+                    </p>
+                    <div style="background:white;padding:20px;border-radius:6px;margin:15px 0;text-align:center;border:2px solid #5a8f3a;">
+                        <p style="margin:0;font-size:1.2rem;font-weight:bold;color:#5a8f3a;margin-bottom:10px;">
+                            <i class="fas fa-envelope"></i> Email de validation :
+                        </p>
+                        <a href="mailto:topchauffages@outlook.fr?subject=Justificatif de paiement - Référence ${lastOrder.reference}" 
+                           style="font-size:1.5rem;color:#5a8f3a;font-weight:bold;text-decoration:none;word-break:break-all;display:inline-block;">
+                            topchauffages@outlook.fr
+                        </a>
+                        <button onclick="copyToClipboard('topchauffages@outlook.fr', this)" 
+                                class="copy-icon" 
+                                style="margin-left:10px;cursor:pointer;font-size:20px;display:inline-block;vertical-align:middle;background:#5a8f3a;color:white;border:none;padding:8px 12px;border-radius:4px;" 
+                                title="Copier l'email">
+                            <i class="fas fa-copy"></i> Copier
+                        </button>
+                    </div>
+                    <p style="margin-top:20px;padding:15px;background:#f8d7da;border-radius:6px;border-left:4px solid #dc3545;color:#721c24;font-weight:bold;font-size:1.05rem;">
+                        <i class="fas fa-ban"></i> <strong>ATTENTION :</strong> Sans réception du justificatif de paiement par email, votre transaction sera considérée comme invalide et votre commande ne pourra pas être traitée.
+                    </p>
+                    <p style="margin-top:15px;color:#856404;font-size:1rem;">
+                        <strong>Dans votre email, merci d'inclure :</strong>
+                    </p>
+                    <ul style="color:#856404;margin-top:10px;padding-left:20px;">
+                        <li>La référence de commande : <strong>${lastOrder.reference}</strong></li>
+                        <li>Votre nom : <strong>${lastOrder.nom}</strong></li>
+                        <li>La capture d'écran ou le justificatif du virement bancaire</li>
+                    </ul>
+                </div>
+
+                <p style="margin-top:20px;background:#d1ecf1;padding:15px;border-radius:5px;border-left:4px solid #0c5460;color:#0c5460;">
+                    <strong><i class="fas fa-info-circle"></i> Note :</strong> N'oubliez pas de mentionner la référence <strong>${lastOrder.reference}</strong> dans le libellé du virement pour un traitement rapide de votre commande.
+                </p>
+            `;
+        });
+
+        // Fonction pour copier dans le presse-papiers
+        function copyToClipboard(text, icon) {
+            navigator.clipboard.writeText(text).then(function() {
+                // Feedback visuel
+                const originalIcon = icon.innerHTML;
+                icon.innerHTML = '✓';
+                icon.style.transform = 'scale(1.3)';
+                icon.style.color = '#6fb847';
+                setTimeout(function() {
+                    icon.innerHTML = originalIcon;
+                    icon.style.transform = 'scale(1)';
+                    icon.style.color = '';
+                }, 1500);
+            }).catch(function(err) {
+                // Fallback pour les navigateurs plus anciens
+                const textArea = document.createElement('textarea');
+                textArea.value = text;
+                textArea.style.position = 'fixed';
+                textArea.style.opacity = '0';
+                document.body.appendChild(textArea);
+                textArea.select();
+                try {
+                    document.execCommand('copy');
+                    const originalIcon = icon.innerHTML;
+                    icon.innerHTML = '✓';
+                    icon.style.transform = 'scale(1.3)';
+                    icon.style.color = '#6fb847';
+                    setTimeout(function() {
+                        icon.innerHTML = originalIcon;
+                        icon.style.transform = 'scale(1)';
+                        icon.style.color = '';
+                    }, 1500);
+                } catch (err) {
+                    alert('Erreur lors de la copie. Veuillez copier manuellement.');
+                }
+                document.body.removeChild(textArea);
+            });
+        }
+    </script>
+    <style>
+        .copy-icon:hover {
+            transform: scale(1.2) !important;
+            opacity: 0.8;
+            transition: all 0.2s;
+        }
+        .copy-icon {
+            transition: all 0.2s;
+            user-select: none;
+        }
+        @media (max-width: 768px) {
+            .copy-icon {
+                font-size: 16px !important;
+            }
+        }
+    </style>
+</body>
+</html>
+
+
